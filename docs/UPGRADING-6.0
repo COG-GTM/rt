@@ -474,6 +474,13 @@ On new installs, RT's built-in lifecycles (default, approvals, and assets)
 ship with default colors. For existing systems, you can select new colors
 after upgrading.
 
+=item S/MIME default cipher is now AES-256
+
+The default C<Cipher> in C<%SMIME> is now C<aes-256-cbc> (previously
+C<aes-128-cbc>), in line with NSA CNSA 2.0 guidance to use 256-bit AES.
+If you need the old behavior for recipients that can't decrypt AES-256,
+set C<Cipher> to C<aes-128-cbc> in your C<%SMIME> configuration.
+
 =back
 
 =cut

@@ -159,6 +159,12 @@ false.
 Timeout in seconds for downloading a CRL or issuer certificate for
 OCSP checking.  The default is 30 seconds.
 
+=head3 Cipher
+
+The symmetric cipher passed to C<openssl smime -encrypt>.  The default is
+C<aes-256-cbc>.  AEAD ciphers such as C<aes-256-gcm> are not supported by
+C<openssl smime>.
+
 =head2 Keyring configuration
 
 RT looks for keys in the directory configured in the L</Keyring> option
@@ -430,7 +436,7 @@ sub _SignEncrypt {
             $key = $key_file;
         }
         push @commands, [
-            $self->OpenSSLPath, qw(smime -encrypt), '-' . ( $opts->{Cipher} || 'aes-128-cbc' ),
+            $self->OpenSSLPath, qw(smime -encrypt), '-' . ( $opts->{Cipher} || 'aes-256-cbc' ),
             map { $_->filename } @keys
         ];
     }
